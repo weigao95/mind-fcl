@@ -68,8 +68,8 @@ bool BoxPairTranslationalCCD<S>::CheckEmptyTocIntervalOnAxis(
   const auto inv_scale = S(1.0) / box1_displacement_on_axis.abs().max(zero_displacement_tolerance);
   const auto toc_lower_scaled = toc_lower_raw * inv_scale;
   const auto toc_upper_scaled = toc_upper_raw * inv_scale;
-  const auto toc_lower = toc_lower_scaled.max(0.0);
-  const auto toc_upper = toc_upper_scaled.min(1.0);
+  const auto toc_lower = toc_lower_scaled.max(S(0.0));
+  const auto toc_upper = toc_upper_scaled.min(S(1.0));
   // clang-format on
 
   // Into toc
